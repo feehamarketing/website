@@ -40,8 +40,6 @@ rise = hp(noise(P1 - P0), 1200) * np.linspace(0, 1, int((P1 - P0) * SR)) ** 2; a
 # freeze: hit, then the quiz with a held note and the 3-2-1
 add(mus, impact(), P1, .8, 0); add(mus, tone(2637, 1.4, .5), P1 + .02, .03, 0)
 for p in ['D3', 'A3', 'F4']: n(P1 + .3, 'violas', p, RW - P1 - .3, .12)
-cd0 = V['v03'] + D['v03'] + .1
-for i in range(3): add(mus, tone(1046 if i < 2 else 1568, .12, .04), cd0 + i * (2.5 / 3), .12, 0)
 for i in range(4): add(mus, pop(), V['v03'] + i * .22, .12, (i - 1.5) * .3)
 # replay: light, curious pizzicato groove
 prog = [['D3', 'F3', 'A3'], ['A2', 'E3', 'C4'], ['B♭2' if False else 'A#2', 'D3', 'F3'], ['C3', 'E3', 'G3']]
@@ -57,7 +55,7 @@ rise2 = hp(noise(.8), 1200) * np.linspace(0, 1, int(.8 * SR)) ** 2; add(mus, ris
 add(mus, impact(), CARD, .7, 0)
 for p in ['D3', 'A3', 'D4', 'F#4', 'A4']: n(CARD, 'piano', p, DUR - CARD, .3)
 # the fix: light comes on, a warm groove under the shop button
-ON = SHOP + 1.6
+ON = SHOP + .85
 for t in np.arange(ON, DUR - .8, B): add(mus, kick(55), t, .35, 0); add(mus, hat(), t + B / 2, .05, .2)
 for i, t in enumerate(np.arange(ON, DUR - 1, B * 4)):
     for j, p in enumerate([['D3', 'F#3', 'A3'], ['B2', 'D3', 'F#3'], ['G2', 'B2', 'D3'], ['A2', 'C#3', 'E3']][i % 4]): n(t + j * .02, 'piano', p, B * 4, .22)
@@ -78,9 +76,9 @@ add(fx, whoosh(.6, 1), V['v10'] - .2, .14, 0)
 for at in [V['v10'] + .4, V['v10'] + 1.0, V['v12'], V['v12'] + .6]: add(fx, pop(), at, .1, 0)
 add(fx, whoosh(.8, 1), CARD - .7, .2, 0)
 add(fx, whoosh(.7, 1), SHOP - .05, .2, 0)
-add(fx, bp(noise(.8), 600, 4500) * np.sin(np.pi * t_(.8) / .8) ** 2, SHOP + .7, .14, 0); add(fx, clack(1.2, 1), SHOP + 1.45, .3, 0)
-add(fx, click(1.0, 1), SHOP + 1.6, .4, 0); hum = np.sin(2 * np.pi * 120 * t_(1.4)) * env_exp(1.4, .6); add(fx, hum, SHOP + 1.6, .05, 0); add(fx, ding(), SHOP + 1.65, .08, 0)
-add(fx, pop(), SHOP + .2, .12, 0); add(fx, pop(), SHOP + 1.7, .12, 0); add(fx, pop(), V['v14'], .14, 0); add(fx, click(1.5, 1), V['v14'] + .9, .3, 0)
+add(fx, bp(noise(.8), 600, 4500) * np.sin(np.pi * t_(.8) / .8) ** 2, SHOP + .25, .14, 0); add(fx, clack(1.2, 1), SHOP + .8, .3, 0)
+add(fx, click(1.0, 1), SHOP + .85, .4, 0); hum = np.sin(2 * np.pi * 120 * t_(1.4)) * env_exp(1.4, .6); add(fx, hum, SHOP + .85, .05, 0); add(fx, ding(), SHOP + .9, .08, 0)
+add(fx, pop(), SHOP + .1, .12, 0); add(fx, pop(), SHOP + .9, .12, 0); add(fx, pop(), V['v14'], .14, 0); add(fx, click(1.5, 1), V['v14'] + .9, .3, 0)
 mix = music * .8 + fx + vo
 mix = np.stack([hp(mix[:, 0], 35), hp(mix[:, 1], 35)], 1)
 mix[:, 0] = limit(mix[:, 0], .95); mix[:, 1] = limit(mix[:, 1], .95)

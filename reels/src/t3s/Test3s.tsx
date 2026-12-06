@@ -9,19 +9,19 @@ import tlEn from './timeline-en.json';
 const FPS = 30;
 type TL = typeof tlFr;
 const COPY = {
-  fr: {hook: 'TU AS 5 SECONDES.', hi: '5', stop: 'STOP.', q: 'LEQUEL VENDAIT DES TACOS ?', qhi: 'TACOS', answer: 'RÉPONDS EN COMMENTAIRE', rewind: 'ON REMBOBINE',
+  fr: {rules: '4 VITRINES · 5 SECONDES', find: 'OÙ SONT LES TACOS ?', hook: 'TU AS 5 SECONDES.', hi: '5', stop: 'STOP.', q: 'LEQUEL VENDAIT DES TACOS ?', qhi: 'TACOS', answer: 'RÉPONDS EN COMMENTAIRE', rewind: 'ON REMBOBINE',
     vA: 'INVISIBLE', vB: 'ILLISIBLE', vC: 'AUCUNE OFFRE', vD: 'VU DU PREMIER COUP', twist: 'SURPRISE : A AUSSI', splitA: 'A · TACOS · INVISIBLE', splitD: 'D · TACOS · VU',
     card: ['TA VITRINE,', 'ON LA LIT', 'EN ', '5 SECONDES', ' ?'], cardPill: 'TU AVAIS TROUVÉ ? DIS-LE EN COMMENTAIRE',
     fix: 'LA SOLUTION', product: ['PANNEAU', 'LUMINEUX'], cta: 'COMMANDE SUR', offer: '3 POUR 12 $'},
-  en: {hook: "YOU'VE GOT 5 SECONDS.", hi: '5', stop: 'STOP.', q: 'WHICH ONE SELLS TACOS?', qhi: 'TACOS', answer: 'ANSWER IN THE COMMENTS', rewind: 'REWIND',
+  en: {rules: '4 STOREFRONTS · 5 SECONDS', find: 'WHERE ARE THE TACOS?', hook: 'FIND THE TACOS', hi: 'TACOS', stop: 'STOP.', q: 'WHICH ONE SELLS TACOS?', qhi: 'TACOS', answer: 'ANSWER IN THE COMMENTS', rewind: 'REWIND',
     vA: 'INVISIBLE', vB: 'UNREADABLE', vC: 'NO OFFER', vD: 'SEEN AT ONCE', twist: 'PLOT TWIST: A TOO', splitA: 'A · TACOS · INVISIBLE', splitD: 'D · TACOS · SEEN',
-    card: ['CAN PEOPLE', 'READ YOUR', 'STOREFRONT IN ', '5 SECONDS', '?'], cardPill: 'GOT IT RIGHT? TELL ME IN THE COMMENTS',
+    card: ['IS YOUR', 'STOREFRONT', '', 'INVISIBLE', '?'], cardPill: 'GOT IT RIGHT? TELL ME IN THE COMMENTS',
     fix: 'THE FIX', product: ['LIGHT', 'PANEL'], cta: 'SHOP IT AT', offer: '3 FOR $12'},
 };
 type Lang = keyof typeof COPY;
 const DATA: Record<Lang, {tl: TL; clip: string; mix: string}> = {
   fr: {tl: tlFr, clip: 't3s/street.mp4', mix: 't3s-mix.wav'},
-  en: {tl: tlEn as TL, clip: 't3s/street-en.mp4', mix: 't3s-mix-en.wav'},
+  en: {tl: tlEn as unknown as TL, clip: 't3s/street-en.mp4', mix: 't3s-mix-en.wav'},
 };
 export const T3S_FRAMES = Math.round(tlFr.dur * FPS);
 export const T3S_EN_FRAMES = Math.round(tlEn.dur * FPS);
@@ -163,9 +163,9 @@ const Shop = () => {
   const t = f / FPS;
   const {V, SHOP, c} = useD();
   if (t < SHOP) return null;
-  const slide = Easing.out(Easing.cubic)(clamp((t - SHOP - 0.7) / 0.8));
-  const on = clamp((t - SHOP - 1.6) / 0.25);
-  const pTitle = pop(f, SHOP + 0.2), pName = pop(f, SHOP + 1.7), pCta = pop(f, V.v14), pCom = pop(f, V.v12);
+  const slide = Easing.out(Easing.cubic)(clamp((t - SHOP - 0.25) / 0.6));
+  const on = clamp((t - SHOP - 0.85) / 0.2);
+  const pTitle = pop(f, SHOP + 0.1), pName = pop(f, SHOP + 0.9), pCta = pop(f, V.v14), pCom = pop(f, V.v12);
   const tap = V.v14 + 0.9, tapK = clamp((t - tap) / 0.15) * (1 - clamp((t - tap - 0.25) / 0.2));
   const W2 = 480, H2 = 660;
   return (
@@ -218,7 +218,7 @@ const chunksOf = (WORDS: Wd[]): Wd[][] => {
   });
   return out;
 };
-const CH = {fr: chunksOf(tlFr.words as Wd[]), en: chunksOf(tlEn.words as Wd[])};
+const CH = {fr: chunksOf(tlFr.words as Wd[]), en: chunksOf((tlEn as unknown as TL).words as Wd[])};
 const Captions = () => {
   const t = useT();
   const {V, lang} = useD();
@@ -246,13 +246,14 @@ const Film = ({audio}: {audio: boolean}) => {
     <AbsoluteFill style={{background: '#000'}}>
       {t < CARD ? <Street /> : null}
       {/* hook + the 3 seconds */}
-      <Big text={c.hook} hi={c.hi} at={V.v01} out={P0 + 0.2} top={300} size={150} />
+      <Pill text={c.rules} at={V.v01 + 0.1} top={200} out={P0 + 0.2} />
+      <Big text={c.hook} hi={c.hi} at={V.v01 + 0.8} out={P0 + 0.2} top={320} size={150} />
+      <Pill text={c.find} at={P0 + 0.15} top={200} out={P1} />
       <Timer from={P0} to={P1} count={5} />
       <Big text={c.stop} at={P1} out={V.v02 + 0.9} top={330} size={260} color={INK} bg="#fff" />
       {/* the question */}
       <Big text={c.q} hi={c.qhi} at={V.v02 + 0.9} out={RW} top={260} size={120} />
       <Choices />
-      <Timer from={V.v03 + D.v03 + 0.1} to={V.v03 + D.v03 + 2.6} top={1180} size={200} />
       <Pill text={c.answer} at={V.v03 + D.v03 + 0.1} top={1420} bg="#fff" color={RED} out={RW} />
       {/* replay */}
       <Pill text={c.rewind} at={RW - 0.6} top={190} out={RW + 0.9} />
@@ -267,7 +268,6 @@ const Film = ({audio}: {audio: boolean}) => {
       <Rewind />
       <Shop />
       {t >= CARD - 0.15 ? <Card /> : null}
-      <Captions />
       <AbsoluteFill style={{background: '#fff', opacity: freezeFlash * 0.85, pointerEvents: 'none'}} />
       <div style={{position: 'absolute', top: 0, left: 0, height: 10, width: `${(t / tl.dur) * 100}%`, background: RED}} />
       {audio ? <Audio src={staticFile(mix)} /> : null}
