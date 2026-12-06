@@ -9,9 +9,9 @@ import tlEn from './timeline-en.json';
 const FPS = 30;
 type TL = typeof tlFr;
 const COPY = {
-  fr: {rules: '4 VITRINES · 5 SECONDES', find: 'OÙ SONT LES TACOS ?', hook: 'TU AS 5 SECONDES.', hi: '5', stop: 'STOP.', q: 'LEQUEL VENDAIT DES TACOS ?', qhi: 'TACOS', answer: 'RÉPONDS EN COMMENTAIRE', rewind: 'ON REMBOBINE',
-    vA: 'INVISIBLE', vB: 'ILLISIBLE', vC: 'AUCUNE OFFRE', vD: 'VU DU PREMIER COUP', twist: 'SURPRISE : A AUSSI', splitA: 'A · TACOS · INVISIBLE', splitD: 'D · TACOS · VU',
-    card: ['TA VITRINE,', 'ON LA LIT', 'EN ', '5 SECONDES', ' ?'], cardPill: 'TU AVAIS TROUVÉ ? DIS-LE EN COMMENTAIRE',
+  fr: {rules: '4 VITRINES · 5 SECONDES', find: 'OÙ SONT LES TACOS ?', hook: 'TROUVE LES TACOS', hi: 'TACOS', stop: 'STOP.', q: 'LAQUELLE VEND DES TACOS ?', qhi: 'TACOS', answer: 'RÉPONDS EN COMMENTAIRE', rewind: 'ON REMBOBINE',
+    vA: 'INVISIBLE', vB: 'ILLISIBLE', vC: 'AUCUNE OFFRE', vD: 'VU DU PREMIER COUP', twist: 'LE PIÈGE : A AUSSI', splitA: 'A · TACOS · INVISIBLE', splitD: 'D · TACOS · VU',
+    card: ['TA VITRINE', 'EST', '', 'INVISIBLE', ' ?'], cardPill: 'TU AVAIS TROUVÉ ? DIS-LE EN COMMENTAIRE',
     fix: 'LA SOLUTION', product: ['PANNEAU', 'LUMINEUX'], cta: 'COMMANDE SUR', offer: '3 POUR 12 $'},
   en: {rules: '4 STOREFRONTS · 5 SECONDS', find: 'WHERE ARE THE TACOS?', hook: 'FIND THE TACOS', hi: 'TACOS', stop: 'STOP.', q: 'WHICH ONE SELLS TACOS?', qhi: 'TACOS', answer: 'ANSWER IN THE COMMENTS', rewind: 'REWIND',
     vA: 'INVISIBLE', vB: 'UNREADABLE', vC: 'NO OFFER', vD: 'SEEN AT ONCE', twist: 'PLOT TWIST: A TOO', splitA: 'A · TACOS · INVISIBLE', splitD: 'D · TACOS · SEEN',
