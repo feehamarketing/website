@@ -63,7 +63,7 @@ notes = S.render(sc, dur=DUR + .5)[:N]
 music = (mus + notes) * duck[:, None]
 fx = np.zeros((N, 2), np.float32)
 bed = lambda d: np.stack([hp(noise(d), 1800)[:int(d * SR)] * .5 + lp(noise(d), 300)[:int(d * SR)] * .7] * 2, 1)
-r = bed(CARD); fx[:len(r)] += (r * .05).astype(np.float32)[:N]   # rain on the window
+r = bed(CARD); fx[:len(r)] += (r * .012).astype(np.float32)[:N]   # rain on the window (kept low)
 eng = lp(brown(CARD), 110)[:int(CARD * SR)]; add(fx, eng / (np.abs(eng).max() + 1e-9), 0, .07, 0)   # engine
 for j in range(4): add(fx, whoosh(1.0, 1), P0 + .3 + j * 1.2, .12, .4)
 add(fx, rewind_snd(), RW, .25, 0)
